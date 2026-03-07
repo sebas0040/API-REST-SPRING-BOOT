@@ -1,27 +1,30 @@
 package com.api.api_spring_boot.dto;
 
 import java.time.LocalDate;
-import com.api.api_spring_boot.entity.ProductPriority;
-import com.api.api_spring_boot.entity.ProductStatus;
+// import com.api.api_spring_boot.entity.ProductPriority;
+// import com.api.api_spring_boot.entity.ProductStatus;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
+import java.math.BigDecimal;
 
 public class CreateProductRequest {
-    @NotBlank(message = "title is required")
-    @Size(max = 120, message = "title must be <= 120 chars")
-    private String title;
+    @NotBlank(message = "name is required")
+    @Size(max = 120, message = "name must be <= 120 chars")
+    private String name;
     @Size(max = 2000, message = "description must be <= 2000 chars")
     private String description;
-    private ProductStatus status = ProductStatus.BACKLOG;
-    private ProductPriority priority = ProductPriority.MEDIUM;
-    private LocalDate dueDate;
+    // private ProductStatus price = ProductStatus.BACKLOG;
+    // private ProductPriority priority = ProductPriority.MEDIUM;
+    private BigDecimal price;
+    private Integer stock;
+    private LocalDate createdAt;
 
-    public String getTitle() {
-        return title;
+    public String getname() {
+        return name;
     }
 
-    public void setTitle(String title) {
-        this.title = title;
+    public void setname(String name) {
+        this.name = name;
     }
 
     public String getDescription() {
@@ -32,27 +35,43 @@ public class CreateProductRequest {
         this.description = description;
     }
 
-    public ProductStatus getStatus() {
-        return status;
+    public BigDecimal getPrice() {
+        return price;
     }
 
-    public void setStatus(ProductStatus status) {
-        this.status = status;
+    public void setPrice(BigDecimal price) {
+        this.price = price;
     }
 
-    public ProductPriority getPriority() {
-        return priority;
+    public Integer getStock() {
+        return stock;
     }
 
-    public void setPriority(ProductPriority priority) {
-        this.priority = priority;
+    public void setStock(Integer stock) {
+        this.stock = stock;
     }
 
-    public LocalDate getDueDate() {
-        return dueDate;
+    // public ProductStatus getStatus() {
+    //     return price;
+    // }
+
+    // public void setStatus(ProductStatus price) {
+    //     this.price = price;
+    // }
+
+    // public ProductPriority getPriority() {
+    //     return priority;
+    // }
+
+    // public void setPriority(ProductPriority priority) {
+    //     this.priority = priority;
+    // }
+
+    public LocalDate getcreatedAt() {
+        return createdAt;
     }
 
-    public void setDueDate(LocalDate dueDate) {
-        this.dueDate = dueDate;
+    public void setcreatedAt(LocalDate createdAt) {
+        this.createdAt = createdAt;
     }
 }

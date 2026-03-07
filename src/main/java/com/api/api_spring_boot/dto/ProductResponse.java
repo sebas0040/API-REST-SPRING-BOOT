@@ -1,20 +1,21 @@
 package com.api.api_spring_boot.dto;
 
-import com.api.api_spring_boot.entity.ProductPriority;
-import com.api.api_spring_boot.entity.ProductStatus;
 import java.time.Instant;
 import java.time.LocalDate;
+import java.math.BigDecimal;
 
 public class ProductResponse {
     private Long id;
-    private String title;
+    private String name;
     private String description;
-    private ProductStatus status;
-    private ProductPriority priority;
-    private LocalDate dueDate;
-    private Instant completedAt;
+    private BigDecimal price;
+    private Integer stock;
+    // private ProductStatus price;
+    // private ProductPriority priority;
+    // private LocalDate dueDate;
+    // private Instant completedAt;
     private Instant createdAt;
-    private Instant updatedAt;
+    // private Instant updatedAt;
 
     public Long getId() {
         return id;
@@ -24,12 +25,12 @@ public class ProductResponse {
         this.id = id;
     }
 
-    public String getTitle() {
-        return title;
+    public String getname() {
+        return name;
     }
 
-    public void setTitle(String title) {
-        this.title = title;
+    public void setname(String name) {
+        this.name = name;
     }
 
     public String getDescription() {
@@ -40,51 +41,51 @@ public class ProductResponse {
         this.description = description;
     }
 
-    public ProductStatus getStatus() {
-        return status;
+    public BigDecimal getPrice() {
+        return price;
     }
 
-    public void setStatus(ProductStatus status) {
-        this.status = status;
+    public void setPrice(BigDecimal price) {
+        this.price = price;
     }
 
-    public ProductPriority getPriority() {
-        return priority;
+    public Integer getStock() {
+        return stock;
     }
 
-    public void setPriority(ProductPriority priority) {
-        this.priority = priority;
+    public void setStock(Integer stock) {
+        this.stock = stock;
     }
 
-    public LocalDate getDueDate() {
-        return dueDate;
-    }
+    // public LocalDate getDueDate() {
+    //     return dueDate;
+    // }
 
-    public void setDueDate(LocalDate dueDate) {
-        this.dueDate = dueDate;
-    }
+    // public void setDueDate(LocalDate dueDate) {
+    //     this.dueDate = dueDate;
+    // }
 
-    public Instant getCompletedAt() {
-        return completedAt;
-    }
+    // public Instant getCompletedAt() {
+    //     return completedAt;
+    // }
 
-    public void setCompletedAt(Instant completedAt) {
-        this.completedAt = completedAt;
-    }
+    // public void setCompletedAt(Instant completedAt) {
+    //     this.completedAt = completedAt;
+    // }
 
-    public Instant getCreatedAt() {
-        return createdAt;
-    }
+    // public Instant getCreatedAt() {
+    //     return createdAt;
+    // }
 
     public void setCreatedAt(Instant createdAt) {
         this.createdAt = createdAt;
     }
 
-    public Instant getUpdatedAt() {
-        return updatedAt;
-    }
+    // public Instant getUpdatedAt() {
+    //     return updatedAt;
+    // }
 
-    public void setUpdatedAt(Instant updatedAt) {
-        this.updatedAt = updatedAt;
-    }
+    // public void setUpdatedAt(Instant updatedAt) {
+    //     this.updatedAt = updatedAt;
+    // }
 }

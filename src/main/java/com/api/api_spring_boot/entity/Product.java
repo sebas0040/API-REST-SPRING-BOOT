@@ -1,123 +1,60 @@
 package com.api.api_spring_boot.entity;
 
-import java.time.Instant;
-import java.time.LocalDate;
 import jakarta.persistence.*;
+import java.math.BigDecimal;
+import java.time.Instant;
 
 @Entity
 @Table(name = "products")
 public class Product {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @Column(nullable = false, length = 120)
-    private String title;
+    private String name;
 
     @Column(length = 2000)
     private String description;
 
-    @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 20)
-    private ProductStatus status = ProductStatus.BACKLOG;
+    @Column(nullable = false)
+    private BigDecimal price;
 
-    @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 20)
-    private ProductPriority priority = ProductPriority.MEDIUM;
-
-    private LocalDate dueDate;
-
-    private Instant completedAt;
+    @Column(nullable = false)
+    private Integer stock;
 
     @Column(nullable = false, updatable = false)
     private Instant createdAt;
 
-    @Column(nullable = false)
-    private Instant updatedAt;
-
     @PrePersist
-    void onCreate() {
-        Instant now = Instant.now();
-        this.createdAt = now;
-        this.updatedAt = now;
+    public void onCreate() {
+        this.createdAt = Instant.now();
     }
 
-    @PreUpdate
-    void onUpdate() {
-        this.updatedAt = Instant.now();
-    }
+    // getters y setters
 
-    // Getters/Setters (si usas Lombok, puedes reemplazar por Getter/@Setter)
-    public Long getId() {
-        return id;
-    }
+    public Long getId() { return id; }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+    public void setId(Long id) { this.id = id; }
 
-    public String getTitle() {
-        return title;
-    }
+    public String getName() { return name; }
 
-    public void setTitle(String title) {
-        this.title = title;
-    }
+    public void setName(String name) { this.name = name; }
 
-    public String getDescription() {
-        return description;
-    }
+    public String getDescription() { return description; }
 
-    public void setDescription(String description) {
-        this.description = description;
-    }
+    public void setDescription(String description) { this.description = description; }
 
-    public ProductStatus getStatus() {
-        return status;
-    }
+    public BigDecimal getPrice() { return price; }
 
-    public void setStatus(ProductStatus status) {
-        this.status = status;
-    }
+    public void setPrice(BigDecimal price) { this.price = price; }
 
-    public ProductPriority getPriority() {
-        return priority;
-    }
+    public Integer getStock() { return stock; }
 
-    public void setPriority(ProductPriority priority) {
-        this.priority = priority;
-    }
+    public void setStock(Integer stock) { this.stock = stock; }
 
-    public LocalDate getDueDate() {
-        return dueDate;
-    }
+    public Instant getCreatedAt() { return createdAt; }
 
-    public void setDueDate(LocalDate dueDate) {
-        this.dueDate = dueDate;
-    }
-
-    public Instant getCompletedAt() {
-        return completedAt;
-    }
-
-    public void setCompletedAt(Instant completedAt) {
-        this.completedAt = completedAt;
-    }
-
-    public Instant getCreatedAt() {
-        return createdAt;
-    }
-
-    public void setCreatedAt(Instant createdAt) {
-        this.createdAt = createdAt;
-    }
-
-    public Instant getUpdatedAt() {
-        return updatedAt;
-    }
-
-    public void setUpdatedAt(Instant updatedAt) {
-        this.updatedAt = updatedAt;
-    }
-
+    public void setCreatedAt(Instant createdAt) { this.createdAt = createdAt; }
 }
