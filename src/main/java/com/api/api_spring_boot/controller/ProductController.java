@@ -42,12 +42,3 @@ public class ProductController {
         service.delete(id);
     }
 }
-    // @PatchMapping("/{id}/done")
-    // public ProductResponse markDone(@PathVariable Long id) {
-    //     return service.markDone(id);
-    // }
-
-    // @PatchMapping("/{id}/status")
-    // public ProductResponse changeStatus(@PathVariable Long id, @RequestParam String value) {
-    //     return service.changeStatus(id, value);
-    // }
